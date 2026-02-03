@@ -1,0 +1,919 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Support Templates UI</title>
+    <style>
+      :root {
+        --bg: #f4f1ec;
+        --panel: #ffffff;
+        --ink: #1f1f1f;
+        --muted: #6b6b6b;
+        --accent: #0f7a6c;
+        --accent-2: #d9482f;
+        --border: #ded7cf;
+      }
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        margin: 0;
+        font-family: "IBM Plex Sans", "Segoe UI", sans-serif;
+        color: var(--ink);
+        background:
+          radial-gradient(circle at 10% 20%, #fbe9d8 0%, transparent 45%),
+          radial-gradient(circle at 80% 0%, #e7f0ee 0%, transparent 40%),
+          var(--bg);
+      }
+      header {
+        padding: 24px;
+        border-bottom: 1px solid var(--border);
+        background: rgba(255, 255, 255, 0.7);
+        backdrop-filter: blur(6px);
+      }
+      header h1 {
+        margin: 0 0 8px;
+        font-weight: 700;
+        letter-spacing: 0.5px;
+      }
+      header p {
+        margin: 0;
+        color: var(--muted);
+      }
+      main {
+        max-width: 1200px;
+        margin: 24px auto 64px;
+        padding: 0 24px;
+        display: grid;
+        gap: 20px;
+      }
+      .grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+        gap: 16px;
+      }
+      .panel {
+        background: var(--panel);
+        border: 1px solid var(--border);
+        border-radius: 12px;
+        padding: 16px;
+        box-shadow: 0 8px 18px rgba(0, 0, 0, 0.05);
+      }
+      .panel h2 {
+        margin: 0 0 12px;
+        font-size: 18px;
+      }
+      label {
+        display: block;
+        font-size: 12px;
+        text-transform: uppercase;
+        letter-spacing: 0.08em;
+        color: var(--muted);
+        margin-bottom: 6px;
+      }
+      input,
+      select,
+      textarea {
+        width: 100%;
+        padding: 10px 12px;
+        border: 1px solid var(--border);
+        border-radius: 8px;
+        font-size: 14px;
+        background: #fff;
+        color: var(--ink);
+      }
+      textarea {
+        min-height: 120px;
+        resize: vertical;
+      }
+      button {
+        background: var(--accent);
+        color: #fff;
+        border: none;
+        padding: 10px 14px;
+        border-radius: 8px;
+        cursor: pointer;
+        font-weight: 600;
+        margin-top: 8px;
+      }
+      button.secondary {
+        background: var(--accent-2);
+      }
+      button.ghost {
+        background: transparent;
+        color: var(--accent);
+        border: 1px solid var(--accent);
+      }
+      .row {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+        gap: 10px;
+      }
+      pre {
+        background: #111;
+        color: #d6ffd6;
+        padding: 14px;
+        border-radius: 12px;
+        min-height: 160px;
+        overflow-x: auto;
+      }
+      .muted {
+        color: var(--muted);
+        font-size: 13px;
+      }
+      .layout {
+        display: grid;
+        grid-template-columns: minmax(260px, 320px) 1fr;
+        gap: 16px;
+      }
+      .list {
+        display: grid;
+        gap: 10px;
+        max-height: 520px;
+        overflow: auto;
+      }
+      .item {
+        padding: 12px;
+        border: 1px solid var(--border);
+        border-radius: 10px;
+        cursor: pointer;
+        background: #fff;
+      }
+      .item h3 {
+        margin: 0 0 6px;
+        font-size: 15px;
+      }
+      .item small {
+        color: var(--muted);
+      }
+      .badge {
+        display: inline-block;
+        padding: 2px 8px;
+        border-radius: 999px;
+        font-size: 12px;
+        border: 1px solid var(--border);
+        margin-left: 6px;
+      }
+      .status-row {
+        display: flex;
+        gap: 8px;
+        flex-wrap: wrap;
+        margin-top: 6px;
+      }
+      .status-chip {
+        font-size: 12px;
+        padding: 2px 8px;
+        border-radius: 999px;
+        background: #f6f0e8;
+      }
+      .status-chip.review {
+        background: #fff2c6;
+        border: 1px solid #e2c76d;
+      }
+      .actions {
+        display: grid;
+        gap: 10px;
+        margin-top: 10px;
+      }
+      .actions.inline {
+        grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      }
+      .hidden {
+        display: none;
+      }
+      .current-card {
+        padding: 12px;
+        border: 1px dashed var(--border);
+        border-radius: 10px;
+        background: #fffdf8;
+      }
+      .current-card h4 {
+        margin: 0 0 6px;
+      }
+      .current-content {
+        margin-top: 10px;
+        padding: 10px 12px;
+        border: 1px solid var(--border);
+        border-radius: 8px;
+        background: #fff;
+        white-space: pre-wrap;
+        font-size: 14px;
+      }
+      .empty {
+        color: var(--muted);
+      }
+      .hint {
+        margin-top: 8px;
+        padding: 8px 10px;
+        border-radius: 8px;
+        background: #f0f6ff;
+        border: 1px solid #cfe0ff;
+        color: #234;
+        font-size: 13px;
+      }
+      .error {
+        margin-top: 8px;
+        padding: 8px 10px;
+        border-radius: 8px;
+        background: #ffe7e3;
+        border: 1px solid #ffb8ac;
+        color: #5c1a12;
+        font-size: 13px;
+      }
+      .modal {
+        position: fixed;
+        inset: 0;
+        background: rgba(20, 20, 20, 0.45);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        padding: 24px;
+        z-index: 10;
+      }
+      .modal.hidden {
+        display: none;
+      }
+      .modal-card {
+        width: min(720px, 100%);
+        background: var(--panel);
+        border: 1px solid var(--border);
+        border-radius: 14px;
+        padding: 18px;
+        box-shadow: 0 18px 30px rgba(0, 0, 0, 0.18);
+      }
+      .modal-header {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        margin-bottom: 10px;
+      }
+      .modal-header h3 {
+        margin: 0;
+      }
+    </style>
+  </head>
+  <body>
+    <header>
+      <h1>Support Templates UI</h1>
+      <p>Быстрый ручной вызов API: шаблоны, согласование, версии.</p>
+    </header>
+    <main>
+      <div class="panel">
+        <h2>Роль и пользователь</h2>
+        <div class="row">
+          <div>
+            <label for="role">Роль (X-Role)</label>
+            <select id="role" onchange="applyRoleView()">
+              <option value="author">автор</option>
+              <option value="approver">согласующий</option>
+              <option value="reader">читатель</option>
+            </select>
+          </div>
+          <div>
+            <label for="user">Пользователь (X-User)</label>
+            <input id="user" type="text" value="ivan" />
+          </div>
+        </div>
+        <p class="muted">
+          Роль влияет только на разрешения: читатель смотрит, автор создает и
+          отправляет на согласование, согласующий публикует.
+        </p>
+      </div>
+
+      <div class="panel">
+        <div class="row">
+          <div>
+            <label for="search-q">Поиск</label>
+            <input id="search-q" type="text" placeholder="строка" />
+          </div>
+          <div>
+            <label for="search-category">Категория</label>
+            <input id="search-category" type="text" placeholder="категория" />
+          </div>
+          <div>
+            <label for="search-status">Статус</label>
+            <select id="search-status">
+              <option value="">все</option>
+              <option value="черновик">черновик</option>
+              <option value="на согласовании">на согласовании</option>
+              <option value="опубликован">опубликован</option>
+            </select>
+          </div>
+          <div>
+            <label>&nbsp;</label>
+            <button onclick="listTemplates()">Обновить список</button>
+          </div>
+        </div>
+        <div class="status-row">
+          <span class="status-chip">Всего: <strong id="count-all">0</strong></span>
+          <span class="status-chip">
+            На согласовании: <strong id="count-review">0</strong>
+          </span>
+          <span class="status-chip">
+            Опубликовано: <strong id="count-published">0</strong>
+          </span>
+        </div>
+      </div>
+
+      <div class="layout">
+        <section class="panel" data-role="author,approver,reader">
+          <h2>Список шаблонов</h2>
+          <div class="list" id="template-list"></div>
+        </section>
+        <section class="panel" data-role="author,approver,reader">
+          <h2>Карточка шаблона</h2>
+          <div class="current-card" id="current-card">
+            <div class="empty" id="current-empty">
+              Шаблон не выбран. Кликни по элементу слева.
+            </div>
+            <div id="current-info" class="hidden">
+              <h4 id="current-title"></h4>
+              <div class="status-row">
+                <span class="status-chip" id="current-status"></span>
+                <span class="status-chip" id="current-version"></span>
+                <span class="status-chip" id="current-id-chip"></span>
+              </div>
+              <div class="muted" id="current-meta"></div>
+              <div class="current-content" id="current-content"></div>
+            </div>
+            <div class="hint hidden" id="role-hint"></div>
+          </div>
+          <input id="current-id" type="number" value="" class="hidden" />
+          <div class="actions inline" data-role="author,approver">
+            <button onclick="getTemplate()" id="btn-get">Показать JSON</button>
+            <button
+              class="ghost"
+              onclick="openEditModal()"
+              id="btn-edit"
+              data-role="author"
+            >
+              Редактировать
+            </button>
+          </div>
+
+          <div class="actions inline" data-role="author">
+            <button onclick="openCreateModal()">Создать новый шаблон</button>
+            <button class="ghost" onclick="deleteTemplate()" id="btn-delete">
+              Удалить
+            </button>
+          </div>
+
+          <h3 data-role="author,approver">Согласование</h3>
+          <div class="actions inline">
+            <button onclick="submitTemplate()" id="btn-submit" data-role="author">
+              Отправить на согласование
+            </button>
+            <button
+              class="secondary"
+              onclick="publishTemplate()"
+              id="btn-publish"
+              data-role="approver"
+            >
+              Утвердить и опубликовать
+            </button>
+            <button
+              class="ghost"
+              onclick="unpublishTemplate()"
+              id="btn-unpublish"
+              data-role="approver"
+            >
+              Вернуть в черновик
+            </button>
+          </div>
+
+          <hr />
+
+          <h3 data-role="author,approver">Версии</h3>
+          <label for="rollback-version" data-role="author,approver"
+            >Версия для отката</label
+          >
+          <select id="rollback-version" data-role="author,approver"></select>
+          <button
+            class="secondary"
+            onclick="rollbackTemplate()"
+            id="btn-rollback"
+            data-role="author,approver"
+          >
+            Откатить
+          </button>
+        </section>
+      </div>
+
+      <div class="modal hidden" id="editor-modal">
+        <div class="modal-card">
+          <div class="modal-header">
+            <h3 id="editor-title">Новый шаблон</h3>
+            <button class="ghost" onclick="closeEditor()">Закрыть</button>
+          </div>
+          <label for="create-title">Название</label>
+          <input id="create-title" type="text" value="Возврат" />
+          <label for="create-category">Категория</label>
+          <input id="create-category" type="text" value="Оплата" />
+          <label for="create-content">Текст</label>
+          <textarea id="create-content">Текст ответа...</textarea>
+          <div class="actions inline">
+            <button onclick="saveEditor()" id="btn-save">
+              Сохранить
+            </button>
+            <button class="ghost" onclick="closeEditor()">Отмена</button>
+          </div>
+        </div>
+      </div>
+
+      <section class="panel">
+        <h2>Ответ</h2>
+        <div class="actions inline">
+          <button class="ghost" onclick="toggleOutput()" id="btn-output">
+            Показать JSON
+          </button>
+        </div>
+        <div id="error-box" class="error hidden"></div>
+        <pre id="output" class="hidden">Готово.</pre>
+      </section>
+    </main>
+
+    <script>
+      const output = document.getElementById("output");
+      const errorBox = document.getElementById("error-box");
+      let currentTemplate = null;
+      let outputVisible = false;
+
+      function headers() {
+        return {
+          "Content-Type": "application/json",
+          "X-Role": document.getElementById("role").value,
+          "X-User": document.getElementById("user").value,
+        };
+      }
+
+      async function request(path, options, onSuccess) {
+        errorBox.classList.add("hidden");
+        errorBox.textContent = "";
+        output.textContent = "Запрос...";
+        try {
+          const response = await fetch(path, options);
+          const text = await response.text();
+          let data = text;
+          try {
+            data = text ? JSON.parse(text) : {};
+          } catch (parseError) {
+            data = text || null;
+          }
+          output.textContent = JSON.stringify(
+            { status: response.status, data: data },
+            null,
+            2
+          );
+          if (!response.ok) {
+            const message =
+              (data && data.detail) ||
+              (typeof data === "string" ? data : "Ошибка запроса");
+            errorBox.textContent = message;
+            errorBox.classList.remove("hidden");
+          }
+          if (response.ok && typeof onSuccess === "function") {
+            await onSuccess(data);
+          }
+        } catch (error) {
+          const message = "Ошибка: " + error.message;
+          output.textContent = message;
+          errorBox.textContent = message;
+          errorBox.classList.remove("hidden");
+        }
+      }
+
+      function setCurrentId(id) {
+        document.getElementById("current-id").value = id;
+        toggleActions(Boolean(id));
+      }
+
+      function createTemplate() {
+        request(
+          "/templates",
+          {
+            method: "POST",
+            headers: headers(),
+            body: JSON.stringify({
+              title: document.getElementById("create-title").value,
+              category: document.getElementById("create-category").value,
+              content: document.getElementById("create-content").value,
+            }),
+          },
+          async (data) => {
+            if (data && data.id) {
+              setCurrentId(data.id);
+              setCurrentInfo(data);
+            }
+            await listTemplates();
+          }
+        );
+      }
+
+      function updateTemplate() {
+        const id = document.getElementById("current-id").value;
+        const payload = {};
+        const title = document.getElementById("create-title").value;
+        const category = document.getElementById("create-category").value;
+        const content = document.getElementById("create-content").value;
+        if (title) payload.title = title;
+        if (category) payload.category = category;
+        if (content) payload.content = content;
+        request(
+          `/templates/${id}`,
+          {
+            method: "PUT",
+            headers: headers(),
+            body: JSON.stringify(payload),
+          },
+          async (data) => {
+            if (data && data.id) {
+              setCurrentInfo(data);
+            }
+            await listTemplates();
+          }
+        );
+      }
+
+      function submitTemplate() {
+        const id = document.getElementById("current-id").value;
+        request(
+          `/templates/${id}/submit`,
+          {
+            method: "POST",
+            headers: headers(),
+          },
+          async (data) => {
+            if (data && data.id) {
+              setCurrentInfo(data);
+            }
+            await listTemplates();
+          }
+        );
+      }
+
+      function publishTemplate() {
+        const id = document.getElementById("current-id").value;
+        request(
+          `/templates/${id}/publish`,
+          {
+            method: "POST",
+            headers: headers(),
+          },
+          async (data) => {
+            if (data && data.id) {
+              setCurrentInfo(data);
+            }
+            await listTemplates();
+          }
+        );
+      }
+
+      function deleteTemplate() {
+        const id = document.getElementById("current-id").value;
+        if (!id) return;
+        if (!confirm("Удалить шаблон? Это действие необратимо.")) {
+          return;
+        }
+        request(
+          `/templates/${id}`,
+          {
+            method: "DELETE",
+            headers: headers(),
+          },
+          async () => {
+            currentTemplate = null;
+            document.getElementById("current-id").value = "";
+            document.getElementById("current-info").classList.add("hidden");
+            document.getElementById("current-empty").classList.remove("hidden");
+            await listTemplates();
+          }
+        );
+      }
+
+      function unpublishTemplate() {
+        const id = document.getElementById("current-id").value;
+        request(
+          `/templates/${id}/unpublish`,
+          {
+            method: "POST",
+            headers: headers(),
+          },
+          async (data) => {
+            if (data && data.id) {
+              setCurrentInfo(data);
+            }
+            await listTemplates();
+          }
+        );
+      }
+
+      async function listTemplates() {
+        const q = document.getElementById("search-q").value;
+        const category = document.getElementById("search-category").value;
+        const status = document.getElementById("search-status").value;
+        const params = new URLSearchParams();
+        if (q) params.append("q", q);
+        if (category) params.append("category", category);
+        if (status) params.append("status", status);
+        const qs = params.toString();
+        const response = await fetch(`/templates${qs ? "?" + qs : ""}`, {
+          method: "GET",
+          headers: headers(),
+        });
+        const text = await response.text();
+        let items = [];
+        try {
+          items = text ? JSON.parse(text) : [];
+        } catch (parseError) {
+          items = [];
+        }
+        renderList(items);
+      }
+
+      function listVersions() {
+        const id = document.getElementById("current-id").value;
+        request(
+          `/templates/${id}/versions`,
+          {
+            method: "GET",
+            headers: headers(),
+          },
+          async (data) => {
+            renderVersions(data || []);
+          }
+        );
+      }
+
+      function rollbackTemplate() {
+        const id = document.getElementById("current-id").value;
+        const versionId = document.getElementById("rollback-version").value;
+        request(
+          `/templates/${id}/rollback/${versionId}`,
+          {
+            method: "POST",
+            headers: headers(),
+          },
+          async (data) => {
+            if (data && data.id) {
+              setCurrentInfo(data);
+            }
+            await listTemplates();
+          }
+        );
+      }
+
+      function renderVersions(versions) {
+        const select = document.getElementById("rollback-version");
+        select.innerHTML = "";
+        versions.forEach((version) => {
+          const option = document.createElement("option");
+          option.value = version.id;
+          option.textContent = `версия ${version.version_num}`;
+          select.appendChild(option);
+        });
+      }
+
+      function getTemplate() {
+        const id = document.getElementById("current-id").value;
+        request(
+          `/templates/${id}`,
+          {
+            method: "GET",
+            headers: headers(),
+          },
+          async (data) => {
+            if (data && data.id) {
+              setCurrentInfo(data);
+            }
+          }
+        );
+      }
+
+      async function loadTemplate() {
+        const id = document.getElementById("current-id").value;
+        if (!id) return;
+        request(
+          `/templates/${id}`,
+          {
+            method: "GET",
+            headers: headers(),
+          },
+          async (data) => {
+            if (!data) return;
+            document.getElementById("create-title").value = data.title || "";
+            document.getElementById("create-category").value =
+              data.category || "";
+            document.getElementById("create-content").value = data.content || "";
+            setCurrentInfo(data);
+          }
+        );
+      }
+
+      function setCurrentInfo(item) {
+        currentTemplate = item || null;
+        const empty = document.getElementById("current-empty");
+        const info = document.getElementById("current-info");
+        empty.classList.add("hidden");
+        info.classList.remove("hidden");
+        document.getElementById("current-title").textContent = item.title || "";
+        document.getElementById("current-status").textContent = item.status || "";
+        document.getElementById("current-version").textContent =
+          "версия " + (item.version_num || "");
+        document.getElementById("current-id-chip").textContent =
+          "ID " + (item.id || "");
+        document.getElementById("current-meta").textContent =
+          (item.category || "") + " • автор " + (item.author || "");
+        document.getElementById("current-content").textContent =
+          item.content || "Нет текста";
+        document.getElementById("current-status").classList.toggle(
+          "review",
+          item.status === "на согласовании"
+        );
+        updateActionVisibility(item.status);
+        updateRoleHint(item.status);
+        listVersions();
+      }
+
+      function toggleActions(enabled) {
+        const ids = [
+          "btn-get",
+          "btn-update",
+          "btn-edit",
+          "btn-submit",
+          "btn-publish",
+          "btn-unpublish",
+          "btn-rollback",
+          "btn-delete",
+        ];
+        ids.forEach((id) => {
+          const btn = document.getElementById(id);
+          if (btn) btn.disabled = !enabled;
+        });
+      }
+
+      function updateActionVisibility(status) {
+        const submitBtn = document.getElementById("btn-submit");
+        const publishBtn = document.getElementById("btn-publish");
+        const unpublishBtn = document.getElementById("btn-unpublish");
+        const role = document.getElementById("role").value;
+        if (!status) {
+          submitBtn.classList.remove("hidden");
+          publishBtn.classList.remove("hidden");
+          unpublishBtn.classList.remove("hidden");
+          return;
+        }
+        submitBtn.classList.toggle(
+          "hidden",
+          status !== "черновик" || role !== "author"
+        );
+        publishBtn.classList.toggle("hidden", status !== "на согласовании");
+        unpublishBtn.classList.toggle("hidden", status !== "опубликован");
+      }
+
+      function updateRoleHint(status) {
+        const hint = document.getElementById("role-hint");
+        const role = document.getElementById("role").value;
+        let text = "";
+        if (status === "черновик" && role === "reader") {
+          text = "Для отправки на согласование нужна роль автора.";
+        }
+        if (status === "на согласовании" && role !== "approver") {
+          text = "Для публикации нужна роль согласующего.";
+        }
+        if (status === "опубликован" && role === "reader") {
+          text = "Читатель может только просматривать опубликованные шаблоны.";
+        }
+        if (text) {
+          hint.textContent = text;
+          hint.classList.remove("hidden");
+        } else {
+          hint.classList.add("hidden");
+          hint.textContent = "";
+        }
+      }
+
+      function renderList(items) {
+        const list = document.getElementById("template-list");
+        list.innerHTML = "";
+        const total = items.length;
+        const reviewCount = items.filter(
+          (item) => item.status === "на согласовании"
+        ).length;
+        const publishedCount = items.filter(
+          (item) => item.status === "опубликован"
+        ).length;
+        document.getElementById("count-all").textContent = total;
+        document.getElementById("count-review").textContent = reviewCount;
+        document.getElementById("count-published").textContent = publishedCount;
+        items.forEach((item) => {
+          const div = document.createElement("div");
+          div.className = "item";
+          div.onclick = () => {
+            setCurrentId(item.id);
+            setCurrentInfo(item);
+          };
+          div.innerHTML = `
+            <h3>${item.title} <span class="badge">#${item.id}</span></h3>
+            <small>${item.category} • автор ${item.author}</small>
+            <div class="status-row">
+              <span class="status-chip ${
+                item.status === "на согласовании" ? "review" : ""
+              }">${item.status}</span>
+              <span class="status-chip">версия ${item.version_num}</span>
+            </div>
+          `;
+          list.appendChild(div);
+        });
+      }
+
+      function debounce(fn, delay) {
+        let timer = null;
+        return (...args) => {
+          clearTimeout(timer);
+          timer = setTimeout(() => fn(...args), delay);
+        };
+      }
+
+      const debouncedList = debounce(listTemplates, 300);
+
+      function applyRoleView() {
+        const role = document.getElementById("role").value;
+        document.querySelectorAll("[data-role]").forEach((el) => {
+          const roles = el.getAttribute("data-role").split(",");
+          el.classList.toggle("hidden", !roles.includes(role));
+        });
+        listTemplates();
+        const status = document.getElementById("current-status").textContent;
+        updateRoleHint(status || null);
+      }
+
+      toggleActions(false);
+      updateActionVisibility(null);
+      listTemplates();
+      applyRoleView();
+
+      document.getElementById("search-q").addEventListener("input", debouncedList);
+      document
+        .getElementById("search-category")
+        .addEventListener("input", debouncedList);
+      document
+        .getElementById("search-status")
+        .addEventListener("change", listTemplates);
+      let editorMode = "create";
+
+      function openCreateModal() {
+        editorMode = "create";
+        document.getElementById("editor-title").textContent = "Новый шаблон";
+        document.getElementById("create-title").value = "";
+        document.getElementById("create-category").value = "";
+        document.getElementById("create-content").value = "";
+        document.getElementById("editor-modal").classList.remove("hidden");
+      }
+
+      function toggleOutput() {
+        outputVisible = !outputVisible;
+        output.classList.toggle("hidden", !outputVisible);
+        document.getElementById("btn-output").textContent = outputVisible
+          ? "Скрыть JSON"
+          : "Показать JSON";
+      }
+
+      function openEditModal() {
+        const id = document.getElementById("current-id").value;
+        if (!id) return;
+        editorMode = "edit";
+        document.getElementById("editor-title").textContent = "Редактировать";
+        request(
+          `/templates/${id}`,
+          {
+            method: "GET",
+            headers: headers(),
+          },
+          async (data) => {
+            if (!data) return;
+            currentTemplate = data;
+            document.getElementById("create-title").value = data.title || "";
+            document.getElementById("create-category").value =
+              data.category || "";
+            document.getElementById("create-content").value = data.content || "";
+            document.getElementById("editor-modal").classList.remove("hidden");
+          }
+        );
+      }
+
+      function closeEditor() {
+        document.getElementById("editor-modal").classList.add("hidden");
+      }
+
+      function saveEditor() {
+        if (editorMode === "create") {
+          createTemplate();
+        } else {
+          updateTemplate();
+        }
+        closeEditor();
+      }
+    </script>
+  </body>
+</html>
